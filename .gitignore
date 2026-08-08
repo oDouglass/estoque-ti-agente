@@ -1,0 +1,21 @@
+# Ambiente virtual
+.venv/
+
+# Variáveis de ambiente e chaves
+.env
+.env.*
+
+# Cache Python
+__pycache__/
+*.py[cod]
+
+# Banco vetorial
+vectorstore/
+
+# Arquivos temporários
+*.tmp
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
