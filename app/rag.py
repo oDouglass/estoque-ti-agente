@@ -1,23 +1,26 @@
+from langchain_community.vectorstores import FAISS
 from langchain_google_genai import (
     ChatGoogleGenerativeAI,
     GoogleGenerativeAIEmbeddings,
 )
-
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
-from langchain_community.vectorstores import FAISS
 
 from app.config import (
     GEMINI_API_KEY,
-    GEMINI_MODEL,
     GEMINI_EMBEDDING_MODEL,
+    GEMINI_MODEL,
 )
-
 from app.documents import carregar_documentos
 
 
-def criar_vectorstore():
+def criar_embeddings():
+    return GoogleGenerativeAIEmbeddings(
+        model=GEMINI_EMBEDDING_MODEL,
+        google_api_key=GEMINI_API_KEY,
+    )
 
+
+def criar_vectorstore():
     documentos = carregar_documentos()
 
     if not documentos:
@@ -32,21 +35,15 @@ def criar_vectorstore():
 
     chunks = splitter.split_documents(documentos)
 
-    embeddings = GoogleGenerativeAIEmbeddings(
-        model=GEMINI_EMBEDDING_MODEL,
-        google_api_key=GEMINI_API_KEY,
-    )
+    embeddings = criar_embeddings()
 
-    vectorstore = FAISS.from_documents(
+    return FAISS.from_documents(
         chunks,
         embeddings,
     )
 
-    return vectorstore
-
 
 def criar_modelo():
-
     return ChatGoogleGenerativeAI(
         model=GEMINI_MODEL,
         google_api_key=GEMINI_API_KEY,
@@ -54,19 +51,33 @@ def criar_modelo():
     )
 
 
-def responder(pergunta):
+def gerar_contexto(documentos):
+    return "\n\n".join(
+        documento.page_content
+        for documento in documentos
+    )
 
-    vectorstore = criar_vectorstore()
 
+def formatar_resposta(resposta):
+    if isinstance(resposta.content, list):
+        textos = []
+
+        for item in resposta.content:
+            if isinstance(item, dict) and item.get("type") == "text":
+                textos.append(item.get("text", ""))
+
+        return "\n".join(textos)
+
+    return resposta.content
+
+
+def responder(pergunta, vectorstore):
     documentos_relevantes = vectorstore.similarity_search(
         pergunta,
         k=3,
     )
 
-    contexto = "\n\n".join(
-        documento.page_content
-        for documento in documentos_relevantes
-    )
+    contexto = gerar_contexto(documentos_relevantes)
 
     prompt = f"""
 Você é o agente de conhecimento do Estoque de TI
@@ -95,13 +106,4 @@ Responda em português do Brasil de forma clara e objetiva.
 
     resposta = modelo.invoke(prompt)
 
-    if isinstance(resposta.content, list):
-        textos = []
-
-        for item in resposta.content:
-            if isinstance(item, dict) and item.get("type") == "text":
-                textos.append(item.get("text", ""))
-
-        return "\n".join(textos)
-
-    return resposta.content
+    return formatar_resposta(resposta)
