@@ -58,11 +58,22 @@ if st.button("Perguntar", type="primary"):
 
         with st.spinner("Consultando a base de conhecimento..."):
 
-            resposta = responder(
+            resposta, fontes = responder(
                 pergunta,
                 vectorstore,
             )
 
-        st.subheader("Resposta")
+            st.subheader("Resposta")
 
-        st.write(resposta)
+            st.write(resposta)
+
+
+            if fontes:
+
+                st.subheader("Fontes consultadas")
+
+                for fonte in fontes:
+
+                    st.markdown(
+                        f"- `{fonte}`"
+                    )

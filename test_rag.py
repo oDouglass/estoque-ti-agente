@@ -7,7 +7,7 @@ vectorstore = criar_vectorstore()
 pergunta = "Existe algum notebook disponível no estoque?"
 
 
-resposta = responder(
+resposta, fontes = responder(
     pergunta,
     vectorstore,
 )
@@ -18,3 +18,8 @@ print(pergunta)
 
 print("\nResposta:")
 print(resposta)
+
+print("\nFontes consultadas:")
+
+for fonte in fontes:
+    print(f"- {fonte}")

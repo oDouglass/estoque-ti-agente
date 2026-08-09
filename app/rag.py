@@ -117,4 +117,15 @@ Responda em português do Brasil de forma clara e objetiva.
 
     resposta = modelo.invoke(prompt)
 
-    return formatar_resposta(resposta)
+    texto_resposta = formatar_resposta(resposta)
+
+    fontes = []
+
+    for documento in documentos_relevantes:
+
+        fonte = documento.metadata.get("source")
+
+        if fonte and fonte not in fontes:
+            fontes.append(fonte)
+
+    return texto_resposta, fontes
