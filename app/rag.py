@@ -74,7 +74,7 @@ def formatar_resposta(resposta):
 def responder(pergunta, vectorstore):
     documentos_relevantes = vectorstore.similarity_search(
         pergunta,
-        k=3,
+        k=6,
     )
 
     contexto = gerar_contexto(documentos_relevantes)
@@ -86,10 +86,21 @@ da empresa fictícia NexaTech Serviços Digitais.
 Sua função é responder perguntas utilizando SOMENTE
 as informações presentes no contexto fornecido.
 
-Se a resposta não estiver no contexto, diga claramente
-que a informação não foi encontrada na base de conhecimento.
+REGRAS IMPORTANTES:
 
-Não invente informações.
+1. Não invente informações.
+2. Se a pergunta for sobre disponibilidade, status,
+   patrimônio, modelo, localização ou responsável por
+   um equipamento, priorize as informações do inventário.
+3. Se a pergunta for sobre políticas ou procedimentos,
+   utilize os documentos de política e procedimento.
+4. Se houver informações relevantes em mais de uma fonte,
+   combine as informações de forma clara.
+5. Se a informação realmente não estiver no contexto,
+   informe que ela não foi encontrada na base de conhecimento.
+6. Quando responder sobre equipamentos, mencione o
+   patrimônio quando essa informação estiver disponível.
+
 
 Contexto:
 

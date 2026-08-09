@@ -4,7 +4,7 @@ from app.rag import criar_vectorstore, responder
 vectorstore = criar_vectorstore()
 
 
-pergunta = "Qual é o prazo para disponibilizar um notebook?"
+pergunta = "Existe algum notebook disponível no estoque?"
 
 
 resposta = responder(

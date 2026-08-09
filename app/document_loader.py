@@ -35,6 +35,7 @@ def carregar_pdf(caminho):
 
 def carregar_csv(caminho):
     documentos = []
+    linhas = []
 
     with open(
         caminho,
@@ -52,6 +53,8 @@ def carregar_csv(caminho):
                 for chave, valor in linha.items()
             )
 
+            linhas.append(conteudo)
+
             documentos.append(
                 Document(
                     page_content=conteudo,
@@ -62,6 +65,24 @@ def carregar_csv(caminho):
                     },
                 )
             )
+
+    # Documento consolidado com todo o inventário
+    if linhas:
+
+        inventario_completo = "\n\n".join(linhas)
+
+        documentos.append(
+            Document(
+                page_content=(
+                    "INVENTÁRIO COMPLETO DE EQUIPAMENTOS DE TI\n\n"
+                    + inventario_completo
+                ),
+                metadata={
+                    "source": caminho.name,
+                    "type": "csv_inventory",
+                },
+            )
+        )
 
     return documentos
 
@@ -85,6 +106,11 @@ def carregar_markdown(caminho):
 def carregar_documentos():
 
     documentos = []
+
+    if not DOCUMENTS_PATH.exists():
+        raise FileNotFoundError(
+            f"A pasta de documentos não foi encontrada: {DOCUMENTS_PATH}"
+        )
 
     for arquivo in DOCUMENTS_PATH.iterdir():
 

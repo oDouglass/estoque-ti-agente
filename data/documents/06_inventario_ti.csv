@@ -1,0 +1,16 @@
+﻿Patrimonio,Tipo,Modelo,Status,Localizacao,Responsavel
+TI-0001,Notebook,ThinkBook 14,Disponivel,Estoque,Estoque TI
+TI-0002,Notebook,Latitude 5450,Em uso,Administrativo,Colaborador 001
+TI-0003,Monitor,24G4,Disponivel,Estoque,Estoque TI
+TI-0004,Notebook,ThinkPad E14,Disponivel,Estoque,Estoque TI
+TI-0005,Headset,Jabra Evolve2 40,Em uso,Financeiro,Colaborador 002
+TI-0006,Monitor,P2422H,Manutencao,Assistencia Tecnica,Estoque TI
+TI-0007,Notebook,EliteBook 840,Em uso,Comercial,Colaborador 003
+TI-0008,Mouse,Logitech M720,Disponivel,Estoque,Estoque TI
+TI-0009,Notebook,ProBook 440,Reservado,Estoque,Estoque TI
+TI-0010,Dock,ThinkPad USB-C Dock,Disponivel,Estoque,Estoque TI
+TI-0011,Monitor,P2422H,Em uso,Operacoes,Colaborador 004
+TI-0012,Notebook,Vostro 3520,Manutencao,Assistencia Tecnica,Estoque TI
+TI-0013,Teclado,K380,Disponivel,Estoque,Estoque TI
+TI-0014,Notebook,ThinkBook 14,Em uso,Recursos Humanos,Colaborador 005
+TI-0015,Headset,Blackwire 5220,Disponivel,Estoque,Estoque TI
