@@ -10,7 +10,7 @@ from app.config import (
     GEMINI_EMBEDDING_MODEL,
     GEMINI_MODEL,
 )
-from app.documents import carregar_documentos
+from app.document_loader import carregar_documentos
 
 
 def criar_embeddings():
